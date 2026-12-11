@@ -14410,7 +14410,7 @@
     },
     {
       "path": "spec/frontend/presentation.md",
-      "sha256": "5dd269aa59c589d2d5169ce9f2e420260cdb1311390e10488c046acdaa427d4f",
+      "sha256": "4ef9481eb04634f7ff6686ddd326c299811a4b854f2d64177e28b69d387b31ef",
       "module": "frontend__presentation",
       "stories": [
         {
@@ -14422,32 +14422,36 @@
           "line": 102
         },
         {
-          "heading": "Story: Complete project setup with explicit independent readiness",
+          "heading": "Story: Read the Inbox like an email inbox",
           "line": 152
         },
         {
+          "heading": "Story: Complete project setup with explicit independent readiness",
+          "line": 353
+        },
+        {
           "heading": "Story: Use the approved page-view beacon without exposing private navigation",
-          "line": 309
+          "line": 510
         },
         {
           "heading": "Story: Read token tickers without mistaking them for a dollar valuation",
-          "line": 355
+          "line": 556
         },
         {
           "heading": "Story: Read exact amounts in their own asset",
-          "line": 411
+          "line": 612
         },
         {
           "heading": "Story: See the site under the name it was reached by",
-          "line": 462
+          "line": 663
         },
         {
           "heading": "Story: Hand the contribution prompt to an agent",
-          "line": 486
+          "line": 687
         },
         {
           "heading": "Story: Choose the contributor or maintainer journey on Home",
-          "line": 543
+          "line": 744
         }
       ],
       "rules": [
@@ -14518,8 +14522,96 @@
           ]
         },
         {
+          "heading": "Story: Read the Inbox like an email inbox / Each notice kind belongs to one of three Inbox categories",
+          "line": 169,
+          "definitions": [
+            "NoticeCategory",
+            "InboxFilter",
+            "InboxRow",
+            "moneyKinds",
+            "reviewKinds",
+            "noticeCategory",
+            "inboxShows",
+            "shownCount",
+            "lawEveryNoticePassesOneCategoryFilter",
+            "lawUnreadFilterShowsOnlyUnread",
+            "lawAllFilterShowsEveryNotice",
+            "lawCaseNoticesAreReviews",
+            "noticeKindValues",
+            "rowValues",
+            "inboxFilterValues"
+          ]
+        },
+        {
+          "heading": "Story: Read the Inbox like an email inbox / Rows fall into Today, Yesterday, This week and Earlier sections by the reader's calendar day, keeping the store's order",
+          "line": 212,
+          "definitions": [
+            "DaySection",
+            "InboxSection",
+            "minutesPerDay",
+            "daySections",
+            "daysBack",
+            "daySection",
+            "sectionRank",
+            "sectionRows",
+            "inboxSections",
+            "lawOlderNoticeNeverSitsInANewerSection",
+            "lawSameDayIsToday",
+            "lawFutureNoticeIsToday",
+            "lawSectionBundlesKeepTheSectionRows",
+            "dayValues",
+            "nowMinuteValues",
+            "atMinuteValues",
+            "earlierMinuteValues",
+            "rowsValues"
+          ]
+        },
+        {
+          "heading": "Story: Read the Inbox like an email inbox / A run of rows from one sender with one subject inside a section reads as one bundle",
+          "line": 271,
+          "definitions": [
+            "NoticeBundle",
+            "BundleRun",
+            "noBundle",
+            "unreadMark",
+            "newBundle",
+            "joinRun",
+            "bundleRun",
+            "bundleKeys",
+            "bundleUnread",
+            "rowsUnread",
+            "lawBundlesKeepEveryRowInOrder",
+            "lawBundlesKeepEveryUnreadMark",
+            "lawNoBundleIsEmpty",
+            "lawAwaitingNoticeStartsItsOwnRow",
+            "lawAwaitingNoticeStandsAlone",
+            "sofarValues"
+          ]
+        },
+        {
+          "heading": "Story: Read the Inbox like an email inbox / A row's age reads as now, minutes or hours for a day and then as its date",
+          "line": 314,
+          "definitions": [
+            "AgeUnit",
+            "NoticeAge",
+            "noticeAge",
+            "lawAgeIsNeverNegative",
+            "lawRecentAgeIsWithinADay"
+          ]
+        },
+        {
+          "heading": "Story: Read the Inbox like an email inbox / Opening an unread row marks only that notice read and never acknowledges it",
+          "line": 337,
+          "definitions": [
+            "readOnOpen",
+            "lawOpeningMarksOnlyThatNotice",
+            "lawOpeningAReadRowWritesNothing",
+            "lawOpeningAnUnreadRowReadsIt"
+          ]
+        },
+        {
           "heading": "Story: Complete project setup with explicit independent readiness / Setup presents Project, Rewards and Review with both skill previews",
-          "line": 154,
+          "line": 355,
           "definitions": [
             "SetupPresentation",
             "honorSystemDefault",
@@ -14564,7 +14656,7 @@
         },
         {
           "heading": "Story: Complete project setup with explicit independent readiness / Setup readiness shows authority, Slopbot, security and funding separately",
-          "line": 270,
+          "line": 471,
           "definitions": [
             "SetupStatus",
             "SetupAction",
@@ -14580,7 +14672,7 @@
         },
         {
           "heading": "Story: Use the approved page-view beacon without exposing private navigation / Only production slop.cash loads the approved first-party Cloudflare beacon",
-          "line": 311,
+          "line": 512,
           "definitions": [
             "SiteEnvironment",
             "BeaconEvidence",
@@ -14591,7 +14683,7 @@
         },
         {
           "heading": "Story: Use the approved page-view beacon without exposing private navigation / A blocked or failed beacon cannot block the page or its actions",
-          "line": 337,
+          "line": 538,
           "definitions": [
             "BeaconStatus",
             "pageMayProceed",
@@ -14602,7 +14694,7 @@
         },
         {
           "heading": "Story: Read token tickers without mistaking them for a dollar valuation / Project tokens have one dollar prefix while native and approved stablecoin tickers have none",
-          "line": 357,
+          "line": 558,
           "definitions": [
             "TickerKind",
             "DecodedTicker",
@@ -14619,7 +14711,7 @@
         },
         {
           "heading": "Story: Read exact amounts in their own asset / Amounts display exactly in their asset's decimals with grouped whole digits and no trailing fraction zeros",
-          "line": 417,
+          "line": 618,
           "definitions": [
             "ShownAmount",
             "decimalPlaces",
@@ -14638,7 +14730,7 @@
         },
         {
           "heading": "Story: See the site under the name it was reached by / The wordmark and footer domain follow the serving host",
-          "line": 467,
+          "line": 668,
           "definitions": [
             "PublicDomain",
             "publicDomain",
@@ -14648,7 +14740,7 @@
         },
         {
           "heading": "Story: Hand the contribution prompt to an agent / Agent shortcuts sit beside the generic agent setup and opening one also copies the prompt",
-          "line": 491,
+          "line": 692,
           "definitions": [
             "AgentTarget",
             "AgentPayload",
@@ -14668,7 +14760,7 @@
         },
         {
           "heading": "Story: Choose the contributor or maintainer journey on Home / Home offers a Contributor / Maintainer switch whose journey sets the heading, the prompt and every agent's skill address together",
-          "line": 548,
+          "line": 749,
           "definitions": [
             "HomeAudience",
             "CopyFeedback",
@@ -14694,20 +14786,28 @@
       ],
       "references": [
         {
+          "target": "../operations/notifications.md",
+          "line": 158
+        },
+        {
+          "target": "../operations/notifications.md",
+          "line": 340
+        },
+        {
           "target": "./projections.md",
-          "line": 161
+          "line": 362
         },
         {
           "target": "../backend/closureConsent.md",
-          "line": 174
+          "line": 375
         },
         {
           "target": "../backend/intakeCap.md",
-          "line": 179
+          "line": 380
         },
         {
           "target": "../settlement/maintainerShare.md",
-          "line": 181
+          "line": 382
         }
       ]
     },
